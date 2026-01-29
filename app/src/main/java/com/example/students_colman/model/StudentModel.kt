@@ -1,12 +1,12 @@
 package com.example.students_colman.model
 
 object StudentModel {
-    val students = mutableListOf<Student>()
+    private val students = mutableListOf<Student>()
 
     init {
         // Add some initial data
-        students.add(Student("123", "Hillel", "", false))
-        students.add(Student("456", "John", "", true))
+        students.add(Student("2992929292992", "Kuku", "", "05434534534", "Rishon Lezion", false))
+        students.add(Student("123456789", "Hillel", "", "0501234567", "Tel Aviv", true))
     }
 
     fun getAllStudents(): List<Student> {
@@ -21,10 +21,12 @@ object StudentModel {
         return students.find { it.id == id }
     }
 
-    fun updateStudent(student: Student) {
-        val index = students.indexOfFirst { it.id == student.id }
+    fun updateStudent(oldId: String, updatedStudent: Student) {
+        val index = students.indexOfFirst { it.id == oldId }
         if (index != -1) {
-            students[index] = student
+            students[index] = updatedStudent
+        } else {
+            students.add(updatedStudent)
         }
     }
 
