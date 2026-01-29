@@ -14,8 +14,11 @@ class StudentDetailsActivity : AppCompatActivity() {
 
     private lateinit var nameTextView: TextView
     private lateinit var idTextView: TextView
+    private lateinit var phoneTextView: TextView
+    private lateinit var addressTextView: TextView
     private lateinit var avatarImageView: ImageView
     private lateinit var checkedCheckBox: CheckBox
+    private var studentId: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -23,18 +26,14 @@ class StudentDetailsActivity : AppCompatActivity() {
 
         nameTextView = findViewById(R.id.tv_student_name)
         idTextView = findViewById(R.id.tv_student_id)
+        phoneTextView = findViewById(R.id.tv_student_phone)
+        addressTextView = findViewById(R.id.tv_student_address)
         avatarImageView = findViewById(R.id.iv_student_avatar)
         checkedCheckBox = findViewById(R.id.cb_student_checked)
 
-        val studentId = intent.getStringExtra("student_id")
-        val student = studentId?.let { StudentModel.getStudentById(it) }
-
-        student?.let {
-            nameTextView.text = it.name
-            idTextView.text = it.id
-            checkedCheckBox.isChecked = it.isChecked
-            checkedCheckBox.isEnabled = false
-        }
+        studentId = intent.getStringExtra("student_id")
+        
+        loadStudentData()
 
         val editButton: Button = findViewById(R.id.btn_edit)
         editButton.setOnClickListener {
@@ -43,15 +42,22 @@ class StudentDetailsActivity : AppCompatActivity() {
             startActivity(intent)
         }
     }
+
     override fun onResume() {
         super.onResume()
-        val studentId = intent.getStringExtra("student_id")
+        loadStudentData()
+    }
+
+    private fun loadStudentData() {
         val student = studentId?.let { StudentModel.getStudentById(it) }
 
         student?.let {
             nameTextView.text = it.name
             idTextView.text = it.id
+            phoneTextView.text = it.phone
+            addressTextView.text = it.address
             checkedCheckBox.isChecked = it.isChecked
-        }
+            checkedCheckBox.isEnabled = false
+        } ?: finish() // If student not found (e.g. deleted), close the activity
     }
 }

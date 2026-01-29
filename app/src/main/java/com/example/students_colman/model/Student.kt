@@ -1,8 +1,10 @@
 package com.example.students_colman.model
 
 data class Student(
-    val id: String,
-    val name: String,
-    val avatarUrl: String,
+    var id: String,
+    var name: String,
+    var avatarUrl: String,
+    var phone: String = "",
+    var address: String = "",
     var isChecked: Boolean = false
 )

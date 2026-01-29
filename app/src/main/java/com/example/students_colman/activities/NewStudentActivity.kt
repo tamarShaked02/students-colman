@@ -16,6 +16,8 @@ class NewStudentActivity : AppCompatActivity() {
 
         val nameEditText: EditText = findViewById(R.id.et_student_name)
         val idEditText: EditText = findViewById(R.id.et_student_id)
+        val phoneEditText: EditText = findViewById(R.id.et_student_phone)
+        val addressEditText: EditText = findViewById(R.id.et_student_address)
         val checkedCheckBox: CheckBox = findViewById(R.id.cb_checked)
         val saveButton: Button = findViewById(R.id.btn_save)
         val cancelButton: Button = findViewById(R.id.btn_cancel)
@@ -23,6 +25,8 @@ class NewStudentActivity : AppCompatActivity() {
         saveButton.setOnClickListener {
             val name = nameEditText.text.toString()
             val id = idEditText.text.toString()
+            val phone = phoneEditText.text.toString()
+            val address = addressEditText.text.toString()
 
             if (name.isEmpty()) {
                 nameEditText.error = "Name cannot be empty"
@@ -35,7 +39,7 @@ class NewStudentActivity : AppCompatActivity() {
             }
 
             val isChecked = checkedCheckBox.isChecked
-            val newStudent = Student(id, name, "", isChecked)
+            val newStudent = Student(id, name, "", phone, address, isChecked)
             StudentModel.addStudent(newStudent)
             finish()
         }
